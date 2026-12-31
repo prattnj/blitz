@@ -1,0 +1,175 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@theme {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --color-ground: #07090f;
+  --color-surface: #0f131c;
+  --color-raised: #181f2c;
+  --color-line: #222a3a;
+  --color-ink: #eef2f9;
+  --color-muted: #93a0b6;
+  --color-volt: #1f75ff;
+  --color-volt-soft: #6aa8ff;
+  --color-live: #ff5364;
+  --color-gold: #f0b83f;
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.25, 1.1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-color: var(--color-line) transparent;
+  }
+  body {
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-volt-soft);
+    outline-offset: 2px;
+  }
+}
+
+@utility condensed {
+  font-stretch: 80%;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility press {
+  transition:
+    scale 160ms var(--ease-snap),
+    background-color 160ms,
+    color 160ms;
+  &:active {
+    scale: 0.96;
+  }
+}
+@utility card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 0.875rem;
+}
+
+.screen-in {
+  animation: screen-in 260ms ease-out;
+}
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.dialog {
+  animation: dialog 220ms ease-out;
+}
+.dialog::backdrop {
+  animation: backdrop 220ms ease-out;
+}
+@keyframes dialog {
+  from {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 12px;
+  }
+}
+@keyframes backdrop {
+  from {
+    opacity: 0;
+  }
+}
+
+.live-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-live);
+}
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: live-pulse 1.8s ease-out infinite;
+}
+@keyframes live-pulse {
+  to {
+    scale: 3;
+    opacity: 0;
+  }
+}
+
+.score-changed {
+  animation: score-changed 1.4s ease-out;
+}
+@keyframes score-changed {
+  0% {
+    scale: 1.45;
+    color: var(--color-volt-soft);
+  }
+  30% {
+    scale: 1;
+  }
+  70% {
+    color: var(--color-volt-soft);
+  }
+}
+
+.star-on {
+  animation: star-on 360ms var(--ease-snap);
+}
+@keyframes star-on {
+  40% {
+    scale: 1.4;
+    rotate: 24deg;
+  }
+}
+
+.nav-on {
+  animation: nav-on 320ms var(--ease-snap);
+}
+@keyframes nav-on {
+  40% {
+    translate: 0 -4px;
+  }
+}
+
+.skeleton {
+  animation: skeleton 1.3s ease-in-out infinite alternate;
+}
+@keyframes skeleton {
+  to {
+    opacity: 0.45;
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

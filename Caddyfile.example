@@ -1,6 +1,7 @@
-# Add this to your Caddyfile. Use your own domain and the value of PORT_BLITZ.
+# Add this to your Caddyfile and use your own domain. Caddy must be able to see PORT_BLITZ:
+# if it runs as a systemd service, set the variable with `systemctl edit caddy`.
 # The PWA can only be installed over HTTPS, which Caddy sets up for you.
 blitz.example.com {
 	encode zstd gzip
-	reverse_proxy localhost:8090
+	reverse_proxy localhost:{$PORT_BLITZ}
 }

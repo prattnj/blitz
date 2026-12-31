@@ -26,13 +26,14 @@ include some in progress.
 
 ### Deployment
 
-1. Copy `.env.example` to `.env` and fill it in.
-2. Run `docker compose up -d --build`.
-3. Add the block in `Caddyfile.example` to your Caddyfile. Installing the PWA requires HTTPS.
+1. Set `PORT_BLITZ` as a system environment variable, for both Docker Compose and Caddy.
+2. Copy `.env.example` to `.env` and fill it in.
+3. Run `docker compose up -d --build`. With `sudo`, add `--preserve-env=PORT_BLITZ`.
+4. Add the block in `Caddyfile.example` to your Caddyfile. Installing the PWA requires HTTPS.
 
 | Variable | Purpose |
 | --- | --- |
-| `PORT_BLITZ` | External port. The container listens on 3000 internally |
+| `PORT_BLITZ` | External port, set on the system rather than in `.env`. The container listens on 3000 internally |
 | `BLITZ_ENV` | `prod` for real data. Anything else serves mock data |
 | `BLITZ_PASSCODE` | Shared passcode. Required in prod. Changing it signs out every device |
 | `API_SPORTS_KEY` | Optional. Without it, ESPN supplies everything |

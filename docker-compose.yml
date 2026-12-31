@@ -1,0 +1,18 @@
+services:
+  blitz:
+    build: .
+    container_name: blitz
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${PORT_BLITZ:?Set PORT_BLITZ to the port Blitz should listen on}:3000"
+    environment:
+      BLITZ_ENV: ${BLITZ_ENV:-}
+      BLITZ_PASSCODE: ${BLITZ_PASSCODE:-}
+      API_SPORTS_KEY: ${API_SPORTS_KEY:-}
+      API_SPORTS_DAILY_LIMIT: ${API_SPORTS_DAILY_LIMIT:-100}
+    volumes:
+      - blitz-data:/data
+
+volumes:
+  blitz-data:

@@ -1,0 +1,6 @@
+# Add this to your Caddyfile. Use your own domain and the value of PORT_BLITZ.
+# The PWA can only be installed over HTTPS, which Caddy sets up for you.
+blitz.example.com {
+	encode zstd gzip
+	reverse_proxy localhost:8090
+}

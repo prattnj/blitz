@@ -13,6 +13,7 @@ services:
       API_SPORTS_DAILY_LIMIT: ${API_SPORTS_DAILY_LIMIT:-100}
     volumes:
       - blitz-data:/data
+    network_mode: bridge
 
 volumes:
   blitz-data:
